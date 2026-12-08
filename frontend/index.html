@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Легенды Кыргызстана</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="home">
+  <h1>Легенды Кыргызстана</h1>
+  <p>Три легенды, три двери. Открой дверь, послушай историю и сыграй в игру.</p>
+  <div id="doors"></div>
+</main>
+<section id="novel" hidden>
+  <div id="scene"></div>
+  <div id="title-card"></div>
+  <div id="dots"></div>
+  <div id="textbox"><p id="txt"></p>
+    <div class="row"><button id="full">Читать полностью</button><button id="next">Далее ➜</button></div></div>
+  <div id="game" hidden></div>
+  <div id="final" hidden><h2>Ты прошёл легенду!</h2><button id="back">К дверям</button></div>
+  <dialog id="dlg"><div id="dlg-body"></div><button onclick="this.parentNode.close()">Закрыть</button></dialog>
+</section>
+<div id="flash"></div>
+<script type="module" src="app.js"></script>
+</body></html>
