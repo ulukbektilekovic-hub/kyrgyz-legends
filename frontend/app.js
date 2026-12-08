@@ -16,7 +16,7 @@ const pat = d => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http
 let legends = [], cur = null, idx = 0, audio = null, timer = null, tw = null, typing = false;
 
 async function init() {
-  try { legends = await (await fetch('/api/legends')).json(); }
+  try { legends = await loadLegends(); }
   catch { $('#doors').textContent = 'Не удалось загрузить легенды. Проверь, что сервер запущен.'; return; }
   renderDoors();
 }
@@ -36,7 +36,7 @@ function openDoor(d) {
 function paint(i) {
   const sc = buildScene(cur.id, i);
   $('#scene').innerHTML = [['bg', 6], ['mid', 14], ['fg', 28]].map(([n, d]) =>
-    `<div class="layer" data-d="${d}">${sc[n]}<img alt="" src="/assets/${cur.id}/s${i + 1}_${n}.webp" onerror="this.remove()"></div>`).join('');
+    `<div class="layer" data-d="${d}">${sc[n]}<img alt="" src="assets/${cur.id}/s${i + 1}_${n}.webp" onerror="this.remove()"></div>`).join('');
 }
 function start(l) {
   cur = l; idx = -1; clearTimeout(timer);
@@ -70,7 +70,7 @@ $('#full').onclick = () => {
     (cur.real ? `<h4>Реальная история</h4><p>${cur.real}</p>` : '') + `<small>${cur.source}</small>`;
   $('#dlg').showModal();
   if (audio) audio.pause();
-  audio = new Audio(`/assets/audio/${cur.id}.mp3`); audio.play().catch(() => { });
+  audio = new Audio(`assets/audio/${cur.id}.mp3`); audio.play().catch(() => { });
 };
 $('#dlg-close').onclick = () => $('#dlg').close();
 $('#dlg').onclose = () => { if (audio) audio.pause(); };
@@ -80,7 +80,7 @@ function playGame() {
   g.innerHTML = `<div class="panel"><h2>${G.title}</h2><p class="hint">${G.hint}</p><div id="gbox"></div></div>`;
   G.mount($('#gbox'), msg => {
     const p = prog(); p[cur.id] = 1; localStorage.setItem(KEY, JSON.stringify(p));
-    fetch('/api/complete/' + cur.id, { method: 'POST' }).catch(() => { });
+    fetch('api/complete/' + cur.id, { method: 'POST' }).catch(() => { });
     finish(msg);
   });
 }
@@ -95,3 +95,8 @@ function home() {
 }
 $('#exit').onclick = home;
 init();
+
+async function loadLegends() {
+  try { const r = await fetch('api/legends'); if (!r.ok) throw 0; return await r.json(); }
+  catch { return await (await fetch('legends.json')).json(); }
+}
