@@ -1,22 +1,38 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Легенды Кыргызстана</title><link rel="stylesheet" href="style.css"></head>
+<title>Легенды Кыргызстана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif+Display:ital,wght@0,500;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
 <body>
 <main id="home">
-  <h1>Легенды Кыргызстана</h1>
-  <p>Три легенды, три двери. Открой дверь, послушай историю и сыграй в игру.</p>
+  <div class="sky"></div>
+  <svg class="ridge" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 220L200 120L380 200L620 60L840 190L1060 100L1300 210L1600 90V400H0Z" fill="#141a38"/>
+    <path d="M0 300L260 210L520 290L800 190L1100 300L1380 220L1600 290V400H0Z" fill="#0a0e24"/>
+  </svg>
+  <header>
+    <div class="band"></div>
+    <h1>Легенды Кыргызстана</h1>
+    <div class="band"></div>
+    <p class="lead">Три легенды, три двери. Открой дверь, послушай историю и сыграй в игру.</p>
+  </header>
   <div id="doors"></div>
 </main>
 <section id="novel" hidden>
   <div id="scene"></div>
-  <div id="title-card"></div>
+  <div class="vignette"></div>
+  <button id="exit" class="btn ghost">К дверям</button>
   <div id="dots"></div>
-  <div id="textbox"><p id="txt"></p>
-    <div class="row"><button id="full">Читать полностью</button><button id="next">Далее ➜</button></div></div>
+  <div id="title-card"></div>
+  <div id="textbox">
+    <p id="txt"></p>
+    <div class="row"><button id="full" class="btn ghost">Читать полностью</button><button id="next" class="btn">Далее</button></div>
+  </div>
   <div id="game" hidden></div>
-  <div id="final" hidden><h2>Ты прошёл легенду!</h2><button id="back">К дверям</button></div>
-  <dialog id="dlg"><div id="dlg-body"></div><button onclick="this.parentNode.close()">Закрыть</button></dialog>
+  <div id="final" hidden></div>
+  <dialog id="dlg"><div id="dlg-body"></div><button class="btn" id="dlg-close">Закрыть</button></dialog>
 </section>
 <div id="flash"></div>
 <script type="module" src="app.js"></script>
